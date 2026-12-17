@@ -1,0 +1,70 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ساعة السماء</title><meta name="application-name" content="ساعة السماء"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ساعة السماء"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#070a1d"><link rel="stylesheet" href="style.css"><meta property="og:title" content="ساعة السماء"><meta property="og:site_name" content="ساعة السماء"><meta property="og:type" content="website"><meta property="og:image" content="https://agshawky-cell.github.io/sky-clock-meqaty/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="format-detection" content="telephone=no"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><link rel="shortcut icon" type="image/png" href="apple-touch-icon.png">
+<script src="app-0.js"></script>
+
+<script src="app-1.js"></script><script src="app-2.js"></script>
+
+<main><script src="app-3.js"></script><header><div class="brand"><img id="brandStar" src="brand-star.png" alt="شعار ساعة السماء"><div><h1>ساعة السماء</h1><p>تقويم الميقاتي · مرصد نوت للتقويم المصري</p></div></div></header><div class="obsbar"><div class="top-date"><strong id="topDate"></strong><time id="topTime"></time><button id="topNow">الآن</button></div>
+<label class="site-select" for="city">مكان الرصد <select id="city"><option value="giza">الجيزة</option><option value="cairo">القاهرة</option><option value="alex">الإسكندرية</option><option value="luxor">الأقصر</option><option value="aswan">أسوان</option></select></label></div>
+<div class="app-sections"><nav class="section-nav" aria-label="أقسام ساعة السماء">
+<button id="tabClock" aria-pressed="true">المينا</button>
+<button id="tabCalendar" aria-pressed="false">التقويم المصري</button>
+<button id="tabLandmarks" aria-pressed="false">محطات سنة ١١٧٢٠</button>
+<button id="tabMoon" aria-pressed="false">معلومات القمر</button>
+<button id="tabLunar" aria-pressed="false">تقويم القمر</button>
+<button id="tabSun" aria-pressed="false">معلومات الشمس</button>
+<div class="extra-sections"><button id="tabGame" aria-pressed="false">رحلة النجوم</button>
+<button id="tabExpert" aria-pressed="false">جداول الرصد</button></div>
+<button id="tabAbout" aria-pressed="false">عن التطبيق</button></nav><div class="section-content">
+<section class="layout" id="clockPage">
+<section class="stage card"><div class="stageHead"><h2>قُبّة نوت</h2><button id="stageGame">رحلة النجوم</button></div><figure class="dial"><div class="sky-scene"><canvas id="nutArt" aria-hidden="true" width="1200" height="835"></canvas><canvas id="dial" width="960" height="960" aria-label="ساعة دوارة بحلقات الشهور والنجوم"></canvas></div><figcaption class="legend"><span style="--c:#f2ce81">علامة اليوم</span><span style="--c:#9bbffa">نجوم الشمال</span><span style="--c:#e5a588">باكتات الجنوب</span><span style="--c:#f8ae47">الشمس</span></figcaption></figure><div class="sector-reading">
+<div class="flex"><label for="sectorRing">اقرأ قطاعًا</label><select id="sectorRing"><option value="m">الشهور</option><option value="n">اللوحات الشمالية</option><option value="s">الباكتات الجنوبية</option></select><select id="sectorIndex" aria-label="القطاع"></select></div>
+<output id="sectorDetail" aria-live="polite"></output></div></section>
+<aside class="side">
+<section class="card game" id="game" hidden><div class="flex spread"><small id="roundCount"></small><span class="score" id="score"></span></div><h2>رحلة النجوم</h2><meter id="progress" min="0" max="6" value="0" aria-label="تقدّم الرحلة"></meter><p id="prompt" class="prompt"></p><p id="gameHint" class="hint"></p><div id="answers" class="answers"></div><p id="feedback" class="game-feedback" role="status"></p><button class="accent" id="advance" hidden>النجمة اللي بعدها</button></section>
+<section class="card" id="reading"><div class="flex spread"><h2>قراءة اليوم</h2><small id="mode"></small></div><div id="time" class="clock"></div><p id="civil"></p><div class="facts" id="facts"></div></section>
+<section class="card tools" id="controls"><div class="flex"><button id="live">الآن</button><button id="pause">ثبّت الوقت</button><button id="demo" aria-pressed="false" title="ساعة محاكاة كل ثانية فعلية">سرّع اليوم</button><button id="prev" aria-label="اليوم السابق">− يوم</button><button id="next" aria-label="اليوم التالي">+ يوم</button></div><label for="moment">اذهب إلى تاريخ ووقت بتوقيت مصر</label><div class="flex" style="flex-wrap:nowrap"><input id="moment" type="datetime-local" step="1"><button id="apply">عرض</button></div><small id="error" role="status"></small></section>
+<section class="card" id="solarRead"><div class="sun" id="sunTimes"></div><p id="solarPosition" class="hint"></p><p id="nightTime" class="hint"></p></section>
+<section class="card search" id="searchCard"><label for="query">دور على نجم أو كوكبة</label><input id="query" type="search" placeholder="مثال: سبدت أو الدجاجة"><div id="results"></div></section></aside></section>
+<section id="calendarPage" class="card atlasPage" hidden>
+<div class="calHead"><h2 id="calendarTitle">التقويم</h2><div class="flex"><button id="calendarBack">الشهر السابق</button><button id="calendarForward">الشهر التالي</button><select id="calendarKind" aria-label="نوع التقويم"><option value="egyptian">مصري</option><option value="gregorian">ميلادي</option></select></div></div>
+<div class="calGrid" id="calendarGrid"></div><p id="calendarInfo" class="calInfo"></p>
+</section>
+<section id="landmarksPage" class="card atlasPage" hidden aria-labelledby="landmarksTitle">
+<div class="calHead"><h2 id="landmarksTitle">محطات سنة ١١٧٢٠</h2><p class="landmark-hint">بداية كل شهر، وأيام نوت، وبداية السنة اللي بعدها — بالتاريخ الميلادي. اضغط أي محطة عشان تروح لتاريخها في كل الشاشات.</p></div>
+<p id="landmarkSummary" class="landmark-summary" aria-live="polite"></p>
+<div id="landmarkList"></div>
+</section>
+<section id="moonPage" class="card atlasPage bodyPage" hidden><canvas id="moonArt" class="bodyArt" width="720" height="440" aria-label="رسم طور القمر"></canvas><div class="bodyData"><div class="celestial-name"><img alt="" src="art-small.svg"><h2 id="moonTitle">القمر</h2></div><p id="moonContext"></p><dl id="moonData"></dl><button id="openLunar">شوف أطوار الشهر</button></div></section>
+<section id="sunPage" class="card atlasPage bodyPage" hidden><canvas id="sunArt" class="bodyArt" width="720" height="440" aria-label="مسار الشمس خلال اليوم"></canvas><div class="bodyData"><div class="celestial-name"><img alt="" src="art-ra.svg"><h2>مسار رع</h2></div><p id="sunContext"></p><dl id="sunData"></dl></div></section>
+<section id="aboutPage" class="card atlasPage" aria-labelledby="aboutTitle" hidden>
+ <div class="about-brand">
+  <svg class="about-logo" width="72" height="131" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 204" role="img" aria-labelledby="title">
+  <title id="title">حتب تا نتر</title>
+  <g fill="#FFCA0F">
+    <path fill-rule="evenodd" d="M56 10c24.3 0 44 19.7 44 44v92c0 24.3-19.7 44-44 44s-44-19.7-44-44V54c0-24.3 19.7-44 44-44Zm0 7c-20.4 0-37 16.6-37 37v92c0 20.4 16.6 37 37 37s37-16.6 37-37V54c0-20.4-16.6-37-37-37Z"/>
+    <rect x="12" y="187" width="88" height="7" rx="3.5"/>
+    <path d="M31 38h50v6H31zM52 38v-3a4 4 0 0 1 8 0v3z"/>
+    <path d="M33 69a12 12 0 0 1 24 0zM64 60h14v17H64z"/>
+    <rect x="26" y="88" width="60" height="7" rx="2"/>
+    <circle cx="45" cy="101" r="2.8"/>
+    <circle cx="56" cy="101" r="2.8"/>
+    <circle cx="67" cy="101" r="2.8"/>
+    <path d="M45 120h14l10-4v60h-7v-45H45z"/>
+  </g>
+</svg>
+  <p class="about-glyphs" dir="ltr" aria-hidden="true">𓊵𓏏𓊪 𓇾 𓊹</p>
+  <h2 id="aboutTitle">عن ساعة السماء</h2>
+  <p>مرصد نوت للتقويم المصري</p>
+ </div>
+ <dl class="about-credits">
+  <div><dt>تصميم وتطوير</dt><dd>حتب تا نتر</dd></div>
+  <div><dt>إعداد المحتوى العلمي</dt><dd>م. أحمد شوقي الميقاتي</dd></div>
+ </dl>
+</section>
+<section id="expert" class="card" hidden><h2>الجداول والتفاصيل</h2><p>السجلات من المصنفات المرفقة لدورة ٢٠٢٦–٢٠٢٧. النجوم الدورية والطلوع الاحتراقي وعبور الزوال لها أعمدة مستقلة في المصادر.</p><p>المينا تستخدم نموذج ٣٥٩° يوميًا للرصد ودورة تقويمية متوسطة ٣٦٥٫٢٥ يوم. الحلقة المدرّجة نموذج حركة. بيانات عبور النجوم من الجداول. موضع الشمس ومواقيتها تُحسب تقريبًا حسب المدينة. سجلات النجوم المرفقة تخص الجيزة. <a style="color:var(--gold)" href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">معادلات NOAA</a></p><div class="flex"><label for="book">المصنف</label><select id="book"></select><label for="sheet">الجدول</label><select id="sheet"></select><input id="tableFilter" type="search" aria-label="تصفية الجدول" placeholder="ابحث في الجدول"></div><div id="tableMeta"></div><div class="scroll"><table id="table"></table></div><div class="flex" id="pagination"><button id="tablePrev">السابق</button><small id="tableCount"></small><button id="tableNext">التالي</button></div></section></div></div><section id="timeMachine" class="card time-machine"><header><h2>مسطرة الوقت</h2><output id="rulerDate"></output><button id="rulerNow">الآن</button></header><div class="ruler" id="ruler" aria-label="أيام حوالين التاريخ المختار"></div><small>اسحب المسطرة عشان تغيّر الوقت، أو اضغط على يوم. التاريخ والوقت بيتحدّثوا في كل الشاشات.</small></section>
+</main>
+
+
+<script src="data-1.js"></script><script src="data-2.js"></script><script src="data-3.js"></script><script src="data-4.js"></script><script src="data-5.js"></script><script src="data-6.js"></script><script src="bundle.js"></script><script src="loader.js"></script><script src="app-6.js"></script>
+
+</html>
